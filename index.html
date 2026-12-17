@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แนะนำการใช้งานโปรแกรม TOD</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'TH Sarabun New';font-weight:400;font-style:normal;
+  src:local('TH Sarabun New'),local('THSarabunNew'),url('fonts/THSarabunNew.woff2') format('woff2'),url('fonts/THSarabunNew.ttf') format('truetype')}
+@font-face{font-family:'TH Sarabun New';font-weight:600 700;font-style:normal;
+  src:local('TH Sarabun New Bold'),local('THSarabunNew-Bold'),local('THSarabunNew Bold'),url('fonts/THSarabunNew-Bold.woff2') format('woff2'),url('fonts/THSarabunNew-Bold.ttf') format('truetype')}
+:root{--side:#1f4e5f;--side-dark:#173b49;--accent:#f2a950;--head:#0f7f86;--bg:#f3f7f7;--card:#fff;--text:#26343b;--muted:#6a7f88;--link:#0b6f8a;--line:#dfe9eb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'TH Sarabun New','THSarabunNew','Sarabun',sans-serif;font-size:20px;background:var(--bg);color:var(--text);display:flex;min-height:100vh}
+
+/* เมนูซ้าย: เหมือนเมนูในโปรแกรม */
+.sidebar{width:250px;background:var(--side);color:#fff;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;z-index:20}
+.logo{height:60px;display:flex;align-items:center;padding:0 22px;background:var(--side-dark);font-size:34px;font-weight:700;letter-spacing:1px}
+.logo small{font-size:16px;font-weight:400;margin-left:10px;opacity:.7;letter-spacing:0}
+#nav{padding:10px 10px 24px}
+.nav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:2px 0;border-radius:10px;color:#fff;text-decoration:none;font-size:20px;border-left:4px solid transparent}
+.nav-item svg{width:20px;height:20px;flex-shrink:0;opacity:.85}
+.nav-item span{flex:1}
+.nav-item:hover{background:rgba(255,255,255,.08)}
+.nav-item.on{background:rgba(255,255,255,.16);border-left-color:var(--accent)}
+.chev{width:8px;height:8px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);opacity:.7;transition:transform .2s;margin-right:4px}
+.chev.up{transform:rotate(-135deg)}
+.sub{margin:0 0 6px 34px;padding-left:12px;border-left:1px solid rgba(255,255,255,.2)}
+.sub a,.sub .soon{display:flex;align-items:center;padding:6px 10px;border-radius:8px;color:#fff;text-decoration:none;font-size:19px;opacity:.85}
+.sub a span{flex:1}
+.sub .sub{margin:0 0 4px 10px}
+.sub a:hover{background:rgba(255,255,255,.08);opacity:1}
+.sub a.on{background:var(--accent);color:#173b49;opacity:1;font-weight:600}
+.sub .soon{opacity:.5;font-size:18px}
+
+/* ส่วนหลัก */
+.main{flex:1;min-width:0}
+.topbar{height:60px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 24px;gap:10px;position:sticky;top:0;z-index:10}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(242,169,80,.25)}
+.topbar h1{font-size:25px;font-weight:600}
+.menu-btn{display:none;border:0;background:none;font-size:28px;line-height:1;color:var(--side);cursor:pointer}
+.page{padding:26px 28px;max-width:1100px;margin:0 auto}
+.crumb{color:var(--muted);font-size:19px}
+.page h2{font-size:36px;font-weight:600;margin:2px 0 18px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:6px 16px;flex-wrap:wrap;margin-bottom:18px}.head h2{margin:2px 0}
+
+/* หน้ารวมเมนู: การ์ดวิดีโอ */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.vcard{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(31,78,95,.06);transition:transform .15s,box-shadow .15s}
+.vcard:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(31,78,95,.15)}
+.thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#2a8f98,#1f4e5f)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.92)}
+.play::after{content:"";position:absolute;left:21px;top:15px;border-left:16px solid var(--head);border-top:11px solid transparent;border-bottom:11px solid transparent}
+.vcard b{display:block;padding:12px 16px 2px;font-size:25px;font-weight:600;color:var(--head)}
+.vcard.soon{opacity:.55}
+.vcard small{display:block;padding:0 16px 14px;color:var(--muted);font-size:19px;line-height:1.2}
+
+/* หน้าคู่มือ 1 เรื่อง */
+.player{max-width:860px;margin:0 auto}
+.player video{width:100%;aspect-ratio:16/9;display:block;background:#000;border-radius:12px;box-shadow:0 6px 18px rgba(31,78,95,.2)}
+.desc{max-width:860px;margin:14px auto 0;color:var(--muted)}
+.actions{max-width:860px;margin:16px auto 0;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.btn{display:inline-block;padding:8px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--text);text-decoration:none}
+.btn.pdf{background:var(--head);border-color:var(--head);color:#fff}
+.btn:hover{filter:brightness(.96)}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#173b49;color:#fff;padding:10px 22px;border-radius:999px;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
+
+/* หน้าที่มีวิดีโอเดียวตรงกลาง (guide) */
+.guide{margin:8px 0 0}
+.guide figcaption{text-align:center;margin-top:12px;font-size:27px;font-weight:600}
+
+/* ยังไม่มีเนื้อหา */
+.empty{text-align:center;background:#fff;border:1px dashed #b9cdd2;border-radius:14px;padding:56px 20px;color:var(--muted)}
+.empty b{display:block;color:var(--text);font-size:26px;margin-bottom:4px}
+
+@media(max-width:900px){
+  .sidebar{position:fixed;left:0;top:0;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.3)}
+  .sidebar.open{transform:none}
+  .menu-btn{display:block}
+  .topbar{padding:0 14px}
+  .page{padding:18px 14px}
+  .page h2{font-size:30px}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="side">
+  <div class="logo">TOD <small>v1.0.0</small></div>
+  <nav id="nav"></nav>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-label="เมนู">☰</button>
+    <span class="dot"></span>
+    <h1>แนะนำการใช้งานโปรแกรม</h1>
+  </header>
+  <main class="page" id="page"></main>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+/* ===== เพิ่ม/แก้คู่มือที่นี่ที่เดียว =====
+   - เมนูหลัก: { id, t:ชื่อ, icon, group:true (ถ้ามีลูกศรเมนูย่อย), kids:[...] }
+   - เมนูย่อยซ้อนกันได้ (เช่น ตั้งค่า > ข้อมูลพื้นฐาน > ...) ใส่ group:true, kids:[...] ที่เมนูย่อยนั้น
+   - guide:{title,video,caption,pdfAll} ที่เมนูใด = หน้านั้นแสดงหัวข้อ + ปุ่มรวม PDF + วิดีโอตรงกลาง + ชื่อใต้วิดีโอ
+   -  ที่เมนูหลัก = แสดงปุ่ม "รวมไฟล์ PDF ทั้งหมด" ในหน้านั้น
+   - คู่มือ:   { id, t:ชื่อ, desc:คำอธิบายสั้น, video:'videos/xx.mp4', pdf:'docs/xx.pdf' }
+     (ภาพหน้าปกอัตโนมัติจาก videos/posters/<id>.jpg ถ้าไม่มีไฟล์จะแสดงสีพื้น)
+   - เมนูที่ยังไม่มีคู่มือ จะแสดงข้อความ "กำลังจัดทำ" ให้เอง */
+/* ปุ่มรวมไฟล์ PDF ทุกเมนูชี้ไปไฟล์เดียวกัน (เหมือนหน้ารายงานทั่วไป) แก้ที่บรรทัดนี้ที่เดียว */
+const PDF_ALL='docs/report-all.pdf';
+const MENU=[
+ {id:'map',t:'แผนที่',icon:'globe',group:true,kids:[
+   {id:'home-page',t:'หน้าแรก',desc:'เข้าสู่ระบบ ดูแผนที่ แถบเครื่องมือ รายการยานพาหนะ การติดตามรถ และประวัติเส้นทาง',video:'videos/home-page.mp4'},
+   {id:'menu-bar',t:'แถบเมนู',desc:'ปุ่มต่าง ๆ บนแถบเมนูด้านบนของแผนที่ และวิธีใช้งานแต่ละปุ่ม',video:'videos/menu-bar.mp4'},
+   {id:'tools',t:'เครื่องมือ',desc:'เครื่องมือต่าง ๆ บนแผนที่ และวิธีใช้งานแต่ละเครื่องมือ',video:'videos/tools.mp4'}]},
+ {id:'monitor',t:'มอนิเตอร์',icon:'monitor',
+  guide:{title:'คู่มือมอนิเตอร์',video:'videos/monitor.mp4',caption:'วิดีโอแนะนำมอนิเตอร์'}},
+ {id:'report',t:'รายงานทั่วไป',icon:'table',group:true,kids:[
+   {id:'daily-trip',t:'เที่ยววิ่งรายวัน',desc:'ดูระยะทาง เวลาเดินทาง การใช้น้ำมัน และสถานที่ของแต่ละเที่ยววิ่ง',video:'videos/daily-trip.mp4',pdf:'docs/daily-trip.pdf'},
+   {id:'area-access',t:'การเข้าออกพื้นที่',desc:'ดูการเข้าและออกพื้นที่ห้ามเข้า พื้นที่ห้ามออก และเป้าหมายของรถ',video:'videos/area-access.mp4'},
+   {id:'vehicle-status',t:'สถานะรถตามช่วงเวลา',desc:'ดูสถานที่ พิกัด และความเร็วของรถในช่วงเวลาที่เลือก',video:'videos/vehicle-status.mp4',pdf:'docs/vehicle-status.pdf'},
+   {id:'near-target',t:'การเข้าใกล้เป้าหมาย',desc:'ดูระยะห่างและเวลาเดินทางถึงเป้าหมาย พร้อมวิธีเพิ่มสถานที่เป้าหมาย',video:'videos/near-target.mp4',pdf:'docs/near-target.pdf'},
+   {id:'license-usage',t:'การใช้ใบขับขี่',desc:'ดูข้อมูลการใช้ใบขับขี่ของพนักงานขับรถ',video:'videos/license-usage.mp4'},
+   {id:'parking-engine-off',t:'จอดรถดับเครื่อง',desc:'ดูจำนวนครั้งและเวลาที่รถจอดดับเครื่อง พร้อมสถานที่ที่จอด',video:'videos/parking-engine-off.mp4',pdf:'docs/parking-engine-off.pdf'},
+   {id:'parking-engine-on',t:'จอดรถติดเครื่อง',desc:'ดูจำนวนครั้งและเวลาที่รถจอดติดเครื่อง พร้อมสถานที่ที่จอด',video:'videos/parking-engine-on.mp4',pdf:'docs/parking-engine-on.pdf'},
+   {id:'hard-accel',t:'เร่งเครื่องกะทันหัน',desc:'ดูจำนวนครั้งและเวลาที่รถเร่งเครื่องกะทันหัน',video:'videos/hard-accel.mp4'},
+   {id:'hard-brake',t:'เบรกกะทันหัน',desc:'ดูจำนวนครั้งและเวลาที่รถเบรกกะทันหัน',video:'videos/hard-brake.mp4'},
+   {id:'hard-turn',t:'เลี้ยวกะทันหัน',desc:'ดูจำนวนครั้งและเวลาที่รถเลี้ยวกะทันหัน',video:'videos/hard-turn.mp4'},
+   {id:'no-license-swipe',t:'ไม่รูดใบขับขี่',desc:'ดูรายการที่ขับรถโดยไม่ได้รูดใบขับขี่',video:'videos/no-license-swipe.mp4'},
+   {id:'kpi-driver',t:'KPI คนขับ',desc:'ดูคะแนน KPI และการประเมินคนขับ',video:'videos/kpi-driver.mp4'}]},
+ {id:'graph',t:'กราฟ',icon:'chart',
+  guide:{title:'คู่มือกราฟ',video:'videos/graph.mp4',caption:'วิดีโอแนะนำกราฟ'}},
+ {id:'exec',t:'สรุปผู้บริหาร',icon:'report',
+  guide:{title:'คู่มือสรุปผู้บริหาร',video:'videos/exec.mp4',caption:'วิดีโอแนะนำสรุปผู้บริหาร'}},
+ {id:'maint',t:'บำรุงรักษา',icon:'wrench',
+  guide:{title:'คู่มือบำรุงรักษา',video:'videos/maintenance.mp4',caption:'วิดีโอแนะนำบำรุงรักษา'}},
+ {id:'carbon',t:'คาร์บอน',icon:'cloud',
+  guide:{title:'คู่มือคาร์บอน',video:'videos/carbon.mp4',caption:'วิดีโอแนะนำคาร์บอน'}},
+ {id:'settings',t:'ตั้งค่า',icon:'gear',
+  guide:{title:'คู่มือตั้งค่า',video:'videos/settings.mp4',caption:'วิดีโอแนะนำการตั้งค่า'}},
+ {id:'alert',t:'แจ้งเตือน',icon:'bell',
+  guide:{title:'คู่มือแจ้งเตือน',video:'videos/alert.mp4',caption:'วิดีโอแนะนำการแจ้งเตือน'}}
+];
+const ICON={
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+ monitor:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+ table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/>',
+ report:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+ wrench:'<path d="M14.5 6.5a4 4 0 0 0 5 5L10 21a2.1 2.1 0 0 1-3-3z"/>',
+ cloud:'<path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 10 1 3.5 3.5 0 0 1 0 7z"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+ bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>'
+};
+const svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[n]||''}</svg>`;
+const $=s=>document.querySelector(s), open=new Set();
+let cur=null;
+
+function find(id,list=MENU,path=[]){
+  for(const m of list){
+    if(m.id===id) return {node:m,parent:path[path.length-1]||null,path};
+    const r=m.kids&&find(id,m.kids,[...path,m]); if(r) return r;
+  }
+  return null;
+}
+const pdfBtn=(src,name)=>`<a class="btn pdf" href="${PDF_ALL}" download="${name}">⬇ รวมไฟล์ PDF ทั้งหมด</a>`;
+const hasContent=n=>!!(n.video||n.pdf||n.guide||(n.kids||[]).some(hasContent));
+function navHTML(list,level){
+  return list.map(m=>{
+    const kids=m.kids||[], isOpen=open.has(m.id);
+    return `<a class="${level?'':'nav-item '}${cur.node.id===m.id?'on':''}" href="#${m.id}" data-id="${m.id}" ${m.group?'data-group="1"':''}>${level?'':svg(m.icon)}<span>${m.t}</span>${m.group?`<i class="chev ${isOpen?'up':''}"></i>`:''}</a>`
+     +(m.group&&isOpen?`<div class="sub">${kids.length?navHTML(kids,level+1):'<span class="soon">กำลังจัดทำ</span>'}</div>`:'');
+  }).join('');
+}
+function renderNav(){ $('#nav').innerHTML=navHTML(MENU,0); }
+function renderPage(){
+  const {node,parent,path}=cur, el=$('#page');
+  const poster=n=>n.poster||`videos/posters/${n.id}.jpg`;
+  const crumb=[...path,node].map(n=>n.t).join(' › ');
+  if(node.guide){
+    const g=node.guide, ttl=g.title||node.t;
+    el.innerHTML=`<div class="head"><h2>${ttl}</h2>${pdfBtn(0,'คู่มือ TOD-รวมทุกเรื่อง.pdf')}</div>`
+      +`<figure class="guide"><div class="player"><video controls playsinline preload="metadata" poster="${g.poster||poster(node)}" src="${g.video}"></video></div><figcaption>${g.caption||''}</figcaption></figure>`;
+    return;
+  }
+  if(node.video||node.pdf){
+    const sib=(parent?parent.kids:[]).filter(hasContent), i=sib.indexOf(node);
+    el.innerHTML=`<div class="crumb">${crumb}</div><h2>${node.t}</h2>`
+     +(node.video?`<div class="player"><video controls playsinline preload="metadata" poster="${poster(node)}" src="${node.video}"></video></div>`:'')
+     +(node.desc?`<p class="desc">${node.desc}</p>`:'')
+     +`<div class="actions"><span>${i>0?`<a class="btn" href="#${sib[i-1].id}">‹ ${sib[i-1].t}</a>`:''}</span>`
+     +`<span style="display:flex;gap:10px;flex-wrap:wrap">`
+     +`${i>=0&&i<sib.length-1?`<a class="btn" href="#${sib[i+1].id}">${sib[i+1].t} ›</a>`:''}</span></div>`;
+  }else if((node.kids||[]).length&&hasContent(node)){
+    el.innerHTML=(path.length?`<div class="crumb">${crumb}</div>`:'')+`<div class="head"><h2>${node.t}</h2>${pdfBtn(0,'คู่มือ TOD-รวมทุกเรื่อง.pdf')}</div><div class="grid">`+node.kids.map(k=>
+      `<a class="vcard ${hasContent(k)?'':'soon'}" href="#${k.id}"><div class="thumb"><img src="${poster(k)}" alt="" loading="lazy" onerror="this.remove()">${k.video?'<span class="play"></span>':''}</div><b>${k.t}</b><small>${k.desc||(hasContent(k)?'':'กำลังจัดทำ')}</small></a>`).join('')+'</div>';
+  }else{
+    el.innerHTML=(path.length?`<div class="crumb">${crumb}</div>`:'')+`<div class="head"><h2>${node.t}</h2>${pdfBtn(0,'คู่มือ TOD-รวมทุกเรื่อง.pdf')}</div><div class="empty"><b>กำลังจัดทำคู่มือหัวข้อนี้</b>เร็วๆ นี้จะมีวิดีโอและเอกสารให้ดูที่นี่</div>`;
+  }
+}
+function route(){
+  cur=find(location.hash.slice(1))||find('report');
+  cur.path.forEach(n=>open.add(n.id)); if(cur.node.group) open.add(cur.node.id);
+  renderNav(); renderPage();
+  $('#side').classList.remove('open'); window.scrollTo(0,0);
+}
+$('#nav').addEventListener('click',e=>{
+  const a=e.target.closest('a[data-group]');
+  if(a&&location.hash==='#'+a.dataset.id){ e.preventDefault(); open.has(a.dataset.id)?open.delete(a.dataset.id):open.add(a.dataset.id); renderNav(); }
+});
+$('#page').addEventListener('click',e=>{
+  if(e.target.closest('[data-soon]')){ e.preventDefault(); const t=$('#toast'); t.textContent='ไฟล์ PDF ของเมนูนี้กำลังจัดทำ'; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+});
+$('#menuBtn').onclick=()=>$('#side').classList.toggle('open');
+addEventListener('hashchange',route); route();
+</script>
+</body>
+</html>
