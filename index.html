@@ -266,18 +266,19 @@ const pdfBtn=(src,name)=>`<a class="btn pdf" href="#manual">☰ กลับส�
 const hasContent=n=>!!(n.video||n.pdf||n.guide||(n.kids||[]).some(hasContent));
 function renderPage(){
   const {node,parent,path}=cur, el=$('#page');
-  const poster=n=>n.poster||`videos/posters/${n.id}.jpg`;
+  const VER='?v=20261228';
+  const poster=n=>n.poster||`videos/posters/${n.id}.jpg${VER}`;
   const crumb=[...path,node].map(n=>n.t).join(' › ');
   if(node.guide){
     const g=node.guide, ttl=g.title||node.t;
     el.innerHTML=`<div class="head"><h2>${ttl}</h2>${pdfBtn(0,'คู่มือ TOD-รวมทุกเรื่อง.pdf')}</div>`
-      +`<figure class="guide"><div class="player"><video controls playsinline preload="metadata" poster="${g.poster||poster(node)}" src="${g.video}"></video></div><figcaption>${g.caption||''}</figcaption></figure>`;
+      +`<figure class="guide"><div class="player"><video controls playsinline preload="metadata" poster="${g.poster||poster(node)}" src="${g.video}${VER}"></video></div><figcaption>${g.caption||''}</figcaption></figure>`;
     return;
   }
   if(node.video||node.pdf){
     const sib=(parent?parent.kids:[]).filter(hasContent), i=sib.indexOf(node);
     el.innerHTML=`<div class="crumb">${crumb}</div><h2>${node.t}</h2>`
-     +(node.video?`<div class="player"><video controls playsinline preload="metadata" poster="${poster(node)}" src="${node.video}"></video></div>`:'')
+     +(node.video?`<div class="player"><video controls playsinline preload="metadata" poster="${poster(node)}" src="${node.video}${VER}"></video></div>`:'')
      +(node.desc?`<p class="desc">${node.desc}</p>`:'')
      +`<div class="actions"><span>${i>0?`<a class="btn" href="#${sib[i-1].id}">‹ ${sib[i-1].t}</a>`:''}</span>`
      +`<span style="display:flex;gap:10px;flex-wrap:wrap">`
@@ -343,7 +344,7 @@ function renderVids(n){
   const c=MAN[n-1]; if(!c){ location.hash='#manual'; return; }
   const ids=vidsOf(c);
   $('#page').innerHTML=`<div class="crumb">สารบัญ › ${n}. ${mEsc(c.t)}</div><div class="head"><h2>${n}. ${mEsc(c.t)}</h2></div><div class="grid">`+ids.map(id=>{ const k=find(id).node, d=k.desc||(k.guide&&k.guide.caption)||'';
-    return `<a class="vcard" href="#${id}"><div class="thumb"><img src="videos/posters/${id}.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></div><b>${mEsc(k.t)}</b><small>${mEsc(d)}</small></a>`; }).join('')+'</div>';
+    return `<a class="vcard" href="#${id}"><div class="thumb"><img src="videos/posters/${id}.jpg?v=20261228" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></div><b>${mEsc(k.t)}</b><small>${mEsc(d)}</small></a>`; }).join('')+'</div>';
 }
 function vidBtn(v,cls){ return v&&find(v)?`<a class="btn vid ${cls||''}" href="#${v}">▶ ดูวิดีโอ</a>`:''; }
 const mNorm=t=>String(t).toLowerCase().replace(/ำ/g,'า').replace(/[\s\u0e48-\u0e4c\u0e47\u0e4d\u200b]/g,'');
