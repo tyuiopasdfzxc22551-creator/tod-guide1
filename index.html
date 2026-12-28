@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แนะนำการใช้งานโปรแกรม TOD</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'TH Sarabun New';font-weight:400;font-style:normal;
+  src:local('TH Sarabun New'),local('THSarabunNew'),url('fonts/THSarabunNew.woff2') format('woff2'),url('fonts/THSarabunNew.ttf') format('truetype')}
+@font-face{font-family:'TH Sarabun New';font-weight:600 700;font-style:normal;
+  src:local('TH Sarabun New Bold'),local('THSarabunNew-Bold'),local('THSarabunNew Bold'),url('fonts/THSarabunNew-Bold.woff2') format('woff2'),url('fonts/THSarabunNew-Bold.ttf') format('truetype')}
+:root{--side:#1f4e5f;--side-dark:#173b49;--accent:#f2a950;--head:#0f7f86;--bg:#f3f7f7;--card:#fff;--text:#26343b;--muted:#6a7f88;--link:#0b6f8a;--line:#dfe9eb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'TH Sarabun New','THSarabunNew','Sarabun',sans-serif;font-size:20px;background:var(--bg);color:var(--text);display:flex;min-height:100vh}
+
+/* เมนูซ้าย: เหมือนเมนูในโปรแกรม */
+.sidebar{width:250px;background:var(--side);color:#fff;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;z-index:20}
+.logo{height:60px;display:flex;align-items:center;padding:0 22px;background:var(--side-dark);font-size:34px;font-weight:700;letter-spacing:1px}
+.logo small{font-size:16px;font-weight:400;margin-left:10px;opacity:.7;letter-spacing:0}
+#nav{padding:10px 10px 24px}
+.nav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:2px 0;border-radius:10px;color:#fff;text-decoration:none;font-size:20px;border-left:4px solid transparent}
+.nav-item svg{width:20px;height:20px;flex-shrink:0;opacity:.85}
+.nav-item span{flex:1}
+.nav-item:hover{background:rgba(255,255,255,.08)}
+.nav-item.on{background:rgba(255,255,255,.16);border-left-color:var(--accent)}
+.chev{width:8px;height:8px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);opacity:.7;transition:transform .2s;margin-right:4px}
+.chev.up{transform:rotate(-135deg)}
+.sub{margin:0 0 6px 34px;padding-left:12px;border-left:1px solid rgba(255,255,255,.2)}
+.sub a,.sub .soon{display:flex;align-items:center;padding:6px 10px;border-radius:8px;color:#fff;text-decoration:none;font-size:19px;opacity:.85}
+.sub a span{flex:1}
+.sub .sub{margin:0 0 4px 10px}
+.sub a:hover{background:rgba(255,255,255,.08);opacity:1}
+.sub a.on{background:var(--accent);color:#173b49;opacity:1;font-weight:600}
+.sub .soon{opacity:.5;font-size:18px}
+
+/* ส่วนหลัก */
+.main{flex:1;min-width:0}
+.topbar{height:60px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 24px;gap:10px;position:sticky;top:0;z-index:10}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(242,169,80,.25)}
+.topbar h1{font-size:25px;font-weight:600}
+.back-toc{padding:4px 16px;white-space:nowrap}
+.menu-btn{display:none;border:0;background:none;font-size:28px;line-height:1;color:var(--side);cursor:pointer}
+.page{padding:26px 28px;max-width:1100px;margin:0 auto}
+.crumb{color:var(--muted);font-size:19px}
+.page h2{font-size:36px;font-weight:600;margin:2px 0 18px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:6px 16px;flex-wrap:wrap;margin-bottom:18px}.head h2{margin:2px 0}
+
+/* หน้ารวมเมนู: การ์ดวิดีโอ */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.vcard{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(31,78,95,.06);transition:transform .15s,box-shadow .15s}
+.vcard:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(31,78,95,.15)}
+.thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#2a8f98,#1f4e5f)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.92)}
+.play::after{content:"";position:absolute;left:21px;top:15px;border-left:16px solid var(--head);border-top:11px solid transparent;border-bottom:11px solid transparent}
+.vcard b{display:block;padding:12px 16px 2px;font-size:25px;font-weight:600;color:var(--head)}
+.vcard.soon{opacity:.55}
+.vcard small{display:block;padding:0 16px 14px;color:var(--muted);font-size:19px;line-height:1.2}
+
+/* หน้าคู่มือ 1 เรื่อง */
+.player{max-width:860px;margin:0 auto}
+.player video{width:100%;aspect-ratio:16/9;display:block;background:#000;border-radius:12px;box-shadow:0 6px 18px rgba(31,78,95,.2)}
+.desc{max-width:860px;margin:14px auto 0;color:var(--muted)}
+.actions{max-width:860px;margin:16px auto 0;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.btn{display:inline-block;padding:8px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--text);text-decoration:none}
+.btn.pdf{background:var(--head);border-color:var(--head);color:#fff}
+.btn:hover{filter:brightness(.96)}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#173b49;color:#fff;padding:10px 22px;border-radius:999px;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
+
+/* หน้าที่มีวิดีโอเดียวตรงกลาง (guide) */
+.guide{margin:8px 0 0}
+.guide figcaption{text-align:center;margin-top:12px;font-size:27px;font-weight:600}
+
+/* ยังไม่มีเนื้อหา */
+.empty{text-align:center;background:#fff;border:1px dashed #b9cdd2;border-radius:14px;padding:56px 20px;color:var(--muted)}
+.empty b{display:block;color:var(--text);font-size:26px;margin-bottom:4px}
+
+/* ===== หน้าคู่มือ PDF / สารบัญ (#manual) ===== */
+#manual{display:none}
+body.in-manual{display:block}
+body.in-manual .sidebar,body.in-manual .main{display:none}
+body.in-manual #manual{display:block}
+.m-layout{display:grid;grid-template-columns:310px 1fr;min-height:100vh}
+.m-side{background:var(--side);color:#fff;position:sticky;top:0;height:100vh;overflow-y:auto;padding:0 0 24px}
+.m-brand{display:flex;align-items:center;height:60px;padding:0 22px;background:var(--side-dark);font-size:34px;font-weight:700;color:#fff;text-decoration:none;letter-spacing:1px}
+.m-brand span{color:var(--accent);margin-left:8px}
+.m-label{padding:12px 22px 0;font-size:17px;opacity:.7;letter-spacing:.5px}
+.m-back{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 28px);margin:12px 14px 4px;padding:10px;border:0;border-radius:10px;background:var(--accent);color:#173b49;font:inherit;font-size:20px;font-weight:700;cursor:pointer}
+.m-back:hover{filter:brightness(1.05)}
+.m-search{padding:12px 14px 4px}
+.m-search label{display:block;font-size:17px;opacity:.75;margin-bottom:4px}
+.m-search .in{position:relative}
+.m-search input{width:100%;padding:8px 34px 8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:19px;outline:none}
+.m-search input::placeholder{color:rgba(255,255,255,.55)}
+.m-search input:focus{background:rgba(255,255,255,.2);border-color:var(--accent)}
+.m-search input::-webkit-search-cancel-button{display:none}
+#mClear{display:none;position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:#fff;font-size:24px;line-height:1;cursor:pointer;opacity:.8;padding:0 6px}
+#mStatus{font-size:16px;opacity:.75;margin:6px 2px 4px;min-height:20px}
+.m-acts{display:flex;gap:8px;margin:2px 0 6px}
+.m-acts[hidden]{display:none}
+.m-acts button{flex:1;padding:5px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:inherit;font-size:17px;cursor:pointer}
+.m-toc{margin:8px 10px 0}
+.m-toc summary{cursor:pointer;padding:8px 12px;font-size:21px;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+.m-toc summary span{font-weight:400;font-size:17px;opacity:.7}
+.m-toc nav a{display:block;padding:6px 12px;margin:1px 0;border-radius:8px;color:#fff;text-decoration:none;font-size:19px;opacity:.88;border-left:4px solid transparent}
+.m-toc nav a:hover{background:rgba(255,255,255,.08)}
+.m-toc nav a.on{background:rgba(255,255,255,.16);border-left-color:var(--accent);opacity:1;font-weight:600}
+.m-foot{padding:10px 14px 0;display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(255,255,255,.12);margin-top:10px}
+.m-foot button,.m-foot a{padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:inherit;font-size:18px;cursor:pointer;text-align:center;text-decoration:none}
+.m-foot button:hover,.m-foot a:hover{background:rgba(255,255,255,.1)}
+.m-main{min-width:0;padding:0 0 60px}
+.m-top{position:sticky;top:0;z-index:15;background:#fff;border-bottom:1px solid var(--line);height:60px;display:flex;align-items:center;gap:12px;padding:0 28px}
+.m-top .btn{font-size:19px}
+.m-top b{font-size:23px;color:var(--text);font-weight:600}
+.m-wrap{max-width:980px;margin:0 auto;padding:0 28px}
+.m-cover{padding:34px 0 18px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.m-eyebrow{color:var(--head);font-weight:700;letter-spacing:1px;font-size:20px}
+.m-cover h1{font-size:60px;line-height:1.05;margin:6px 0 10px;color:var(--side)}
+.m-cover h1 span{color:var(--head)}
+.m-lead{font-size:25px;margin-bottom:6px}
+.m-meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.m-meta span{background:#e4f1f2;color:var(--head);padding:3px 14px;border-radius:999px;font-size:19px}
+.m-note{color:var(--muted);font-size:18px}
+.m-chap{padding:22px 0 8px;scroll-margin-top:70px;border-bottom:1px dashed var(--line)}
+.m-chap h2{font-size:36px;font-weight:600;color:var(--side);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.m-chap h2 .n{background:var(--head);color:#fff;border-radius:10px;min-width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;font-size:25px;flex-shrink:0}
+.m-chap h2 .pg{font-size:19px;color:var(--muted);font-weight:400;margin-left:auto}
+.m-d{color:var(--muted);margin:4px 0 10px}
+.m-btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 10px}
+.m-btns .btn{font-size:18px;padding:5px 16px}
+.btn.vid{background:var(--accent);border-color:var(--accent);color:#173b49;font-weight:600}
+.m-rows{list-style:none;margin:6px 0 10px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.m-row{display:grid;grid-template-columns:56px 1fr auto;gap:8px 12px;align-items:center;padding:8px 16px;border-top:1px solid var(--line)}
+.m-row:first-child{border-top:0}
+.m-row[hidden]{display:none}
+.m-row .rn{color:var(--muted)}
+.m-row .rt b{font-weight:600}
+.m-row .rt small{display:block;color:var(--muted);font-size:18px;line-height:1.2}
+.m-row .ra{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.m-row .btn{font-size:17px;padding:2px 12px}
+.m-row.cur,.m-chap.cur h2{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+#mNo{display:none;text-align:center;padding:40px 16px;margin-top:20px;background:#fff;border:1px dashed #b9cdd2;border-radius:14px;color:var(--muted)}
+.m-doc{text-align:center;color:var(--muted);margin-top:26px;font-size:18px}
+.m-pg{margin:14px 0;scroll-margin-top:72px}
+.m-pg img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 10px rgba(31,78,95,.08)}
+.m-pg figcaption{text-align:right;color:var(--muted);font-size:17px;margin-top:2px}
+.m-pg[hidden],.m-sub[hidden],.m-chap[hidden]{display:none}
+.m-pg.cur img{outline:4px solid var(--accent);outline-offset:2px}
+.m-sub{font-size:28px;font-weight:600;color:var(--head);margin:22px 0 2px;scroll-margin-top:72px}
+.m-sub .sn{color:var(--muted);font-weight:400;margin-right:4px}
+.m-chap h2 .btn.vid{font-size:18px;padding:3px 16px;margin-left:6px}
+.m-toc nav .subs{display:none;margin:0 0 4px 14px;border-left:1px solid rgba(255,255,255,.2);padding-left:6px}
+.m-toc nav a.on+.subs{display:block}
+.m-toc nav .subs a{font-size:17px;padding:3px 10px;opacity:.75}
+.m-toc nav .subs a.on2{background:var(--accent);color:#173b49;opacity:1;font-weight:600}
+@media print{.m-pg{break-inside:avoid;page-break-after:always}.m-chap h2 .btn{display:none}}
+
+@media(max-width:900px){
+  .m-layout{display:block}
+  .m-side{position:static;height:auto}
+  .m-top{padding:0 14px}
+  .m-wrap{padding:0 14px}
+  .m-cover h1{font-size:44px}
+  .m-row{grid-template-columns:44px 1fr}
+  .m-row .ra{grid-column:2;justify-content:flex-start}
+}
+@media print{
+  .m-side,.m-top,.m-btns,.m-row .ra{display:none!important}
+  .m-layout{display:block}
+  .m-chap{break-inside:avoid}
+}
+
+@media(max-width:900px){
+  .sidebar{position:fixed;left:0;top:0;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.3)}
+  .sidebar.open{transform:none}
+  .menu-btn{display:block}
+  .topbar{padding:0 14px}
+  .page{padding:18px 14px}
+  .page h2{font-size:30px}
+}
+</style>
+</head>
+<body>
+
+<div class="main">
+  <header class="topbar">
+    <a class="btn back-toc" href="#manual">◀ กลับสารบัญ</a>
+    <span class="dot"></span>
+    <h1>แนะนำการใช้งานโปรแกรม</h1>
+  </header>
+  <main class="page" id="page"></main>
+  <div class="toast" id="toast"></div>
+</div>
+
+<div id="manual"></div>
+
+<script src="manual/text.js"></script>
+<script>
+/* ===== เพิ่ม/แก้คู่มือที่นี่ที่เดียว =====
+   - เมนูหลัก: { id, t:ชื่อ, icon, group:true (ถ้ามีลูกศรเมนูย่อย), kids:[...] }
+   - เมนูย่อยซ้อนกันได้ (เช่น ตั้งค่า > ข้อมูลพื้นฐาน > ...) ใส่ group:true, kids:[...] ที่เมนูย่อยนั้น
+   - guide:{title,video,caption,pdfAll} ที่เมนูใด = หน้านั้นแสดงหัวข้อ + ปุ่มรวม PDF + วิดีโอตรงกลาง + ชื่อใต้วิดีโอ
+   -  ที่เมนูหลัก = แสดงปุ่ม "รวมไฟล์ PDF ทั้งหมด" ในหน้านั้น
+   - คู่มือ:   { id, t:ชื่อ, desc:คำอธิบายสั้น, video:'videos/xx.mp4', pdf:'docs/xx.pdf' }
+     (ภาพหน้าปกอัตโนมัติจาก videos/posters/<id>.jpg ถ้าไม่มีไฟล์จะแสดงสีพื้น)
+   - เมนูที่ยังไม่มีคู่มือ จะแสดงข้อความ "กำลังจัดทำ" ให้เอง */
+/* ปุ่มรวมไฟล์ PDF ทุกเมนูชี้ไปไฟล์เดียวกัน (เหมือนหน้ารายงานทั่วไป) แก้ที่บรรทัดนี้ที่เดียว */
+const PDF_ALL='docs/report-all.pdf';
+const MENU=[
+ {id:'map',t:'แผนที่',icon:'globe',group:true,kids:[
+   {id:'home-page',t:'หน้าแรก',desc:'เข้าสู่ระบบ ดูแผนที่ แถบเครื่องมือ รายการยานพาหนะ การติดตามรถ และประวัติเส้นทาง',video:'videos/home-page.mp4'},
+   {id:'menu-bar',t:'แถบเมนู',desc:'ปุ่มต่าง ๆ บนแถบเมนูด้านบนของแผนที่ และวิธีใช้งานแต่ละปุ่ม',video:'videos/menu-bar.mp4'},
+   {id:'tools',t:'เครื่องมือ',desc:'เครื่องมือต่าง ๆ บนแผนที่ และวิธีใช้งานแต่ละเครื่องมือ',video:'videos/tools.mp4'}]},
+ {id:'monitor',t:'มอนิเตอร์',icon:'monitor',
+  guide:{title:'คู่มือมอนิเตอร์',video:'videos/monitor.mp4',caption:'วิดีโอแนะนำมอนิเตอร์'}},
+ {id:'report',t:'รายงานทั่วไป',icon:'table',group:true,kids:[
+   {id:'daily-trip',t:'เที่ยววิ่งรายวัน',desc:'ดูระยะทาง เวลาเดินทาง การใช้น้ำมัน และสถานที่ของแต่ละเที่ยววิ่ง',video:'videos/daily-trip.mp4',pdf:'docs/daily-trip.pdf'},
+   {id:'area-access',t:'การเข้าออกพื้นที่',desc:'ดูการเข้าและออกพื้นที่ห้ามเข้า พื้นที่ห้ามออก และเป้าหมายของรถ',video:'videos/area-access.mp4'},
+   {id:'vehicle-status',t:'สถานะรถตามช่วงเวลา',desc:'ดูสถานที่ พิกัด และความเร็วของรถในช่วงเวลาที่เลือก',video:'videos/vehicle-status.mp4',pdf:'docs/vehicle-status.pdf'},
+   {id:'near-target',t:'การเข้าใกล้เป้าหมาย',desc:'ดูระยะห่างและเวลาเดินทางถึงเป้าหมาย พร้อมวิธีเพิ่มสถานที่เป้าหมาย',video:'videos/near-target.mp4',pdf:'docs/near-target.pdf'},
+   {id:'license-usage',t:'การใช้ใบขับขี่',desc:'ดูข้อมูลการใช้ใบขับขี่ของพนักงานขับรถ',video:'videos/license-usage.mp4'},
+   {id:'parking-engine-off',t:'จอดรถดับเครื่อง',desc:'ดูจำนวนครั้งและเวลาที่รถจอดดับเครื่อง พร้อมสถานที่ที่จอด',video:'videos/parking-engine-off.mp4',pdf:'docs/parking-engine-off.pdf'},
+   {id:'parking-engine-on',t:'จอดรถติดเครื่อง',desc:'ดูจำนวนครั้งและเวลาที่รถจอดติดเครื่อง พร้อมสถานที่ที่จอด',video:'videos/parking-engine-on.mp4',pdf:'docs/parking-engine-on.pdf'},
+   {id:'hard-accel',t:'เร่งเครื่องกะทันหัน',desc:'ดูจำนวนครั้งและเวลาที่รถเร่งเครื่องกะทันหัน',video:'videos/hard-accel.mp4'},
+   {id:'hard-brake',t:'เบรกกะทันหัน',desc:'ดูจำนวนครั้งและเวลาที่รถเบรกกะทันหัน',video:'videos/hard-brake.mp4'},
+   {id:'hard-turn',t:'เลี้ยวกะทันหัน',desc:'ดูจำนวนครั้งและเวลาที่รถเลี้ยวกะทันหัน',video:'videos/hard-turn.mp4'},
+   {id:'no-license-swipe',t:'ไม่รูดใบขับขี่',desc:'ดูรายการที่ขับรถโดยไม่ได้รูดใบขับขี่',video:'videos/no-license-swipe.mp4'},
+   {id:'kpi-driver',t:'KPI คนขับ',desc:'ดูคะแนน KPI และการประเมินคนขับ',video:'videos/kpi-driver.mp4'}]},
+ {id:'graph',t:'กราฟ',icon:'chart',
+  guide:{title:'คู่มือกราฟ',video:'videos/graph.mp4',caption:'วิดีโอแนะนำกราฟ'}},
+ {id:'exec',t:'สรุปผู้บริหาร',icon:'report',
+  guide:{title:'คู่มือสรุปผู้บริหาร',video:'videos/exec.mp4',caption:'วิดีโอแนะนำสรุปผู้บริหาร'}},
+ {id:'maint',t:'บำรุงรักษา',icon:'wrench',
+  guide:{title:'คู่มือบำรุงรักษา',video:'videos/maintenance.mp4',caption:'วิดีโอแนะนำบำรุงรักษา'}},
+ {id:'carbon',t:'คาร์บอน',icon:'cloud',
+  guide:{title:'คู่มือคาร์บอน',video:'videos/carbon.mp4',caption:'วิดีโอแนะนำคาร์บอน'}},
+ {id:'settings',t:'ตั้งค่า',icon:'gear',
+  guide:{title:'คู่มือตั้งค่า',video:'videos/settings.mp4',caption:'วิดีโอแนะนำการตั้งค่า'}},
+ {id:'alert',t:'แจ้งเตือน',icon:'bell',
+  guide:{title:'คู่มือแจ้งเตือน',video:'videos/alert.mp4',caption:'วิดีโอแนะนำการแจ้งเตือน'}}
+];
+const ICON={
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+ monitor:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+ table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/>',
+ report:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+ wrench:'<path d="M14.5 6.5a4 4 0 0 0 5 5L10 21a2.1 2.1 0 0 1-3-3z"/>',
+ cloud:'<path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 10 1 3.5 3.5 0 0 1 0 7z"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+ bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>'
+};
+const svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[n]||''}</svg>`;
+const $=s=>document.querySelector(s), open=new Set();
+let cur=null;
+
+function find(id,list=MENU,path=[]){
+  for(const m of list){
+    if(m.id===id) return {node:m,parent:path[path.length-1]||null,path};
+    const r=m.kids&&find(id,m.kids,[...path,m]); if(r) return r;
+  }
+  return null;
+}
+const pdfBtn=(src,name)=>`<a class="btn pdf" href="#manual">☰ กลับสารบัญ</a>`;
+const hasContent=n=>!!(n.video||n.pdf||n.guide||(n.kids||[]).some(hasContent));
+function renderPage(){
+  const {node,parent,path}=cur, el=$('#page');
+  const poster=n=>n.poster||`videos/posters/${n.id}.jpg`;
+  const crumb=[...path,node].map(n=>n.t).join(' › ');
+  if(node.guide){
+    const g=node.guide, ttl=g.title||node.t;
+    el.innerHTML=`<div class="head"><h2>${ttl}</h2>${pdfBtn(0,'คู่มือ TOD-รวมทุกเรื่อง.pdf')}</div>`
+      +`<figure class="guide"><div class="player"><video controls playsinline preload="metadata" poster="${g.poster||poster(node)}" src="${g.video}"></video></div><figcaption>${g.caption||''}</figcaption></figure>`;
+    return;
+  }
+  if(node.video||node.pdf){
+    const sib=(parent?parent.kids:[]).filter(hasContent), i=sib.indexOf(node);
+    el.innerHTML=`<div class="crumb">${crumb}</div><h2>${node.t}</h2>`
+     +(node.video?`<div class="player"><video controls playsinline preload="metadata" poster="${poster(node)}" src="${node.video}"></video></div>`:'')
+     +(node.desc?`<p class="desc">${node.desc}</p>`:'')
+     +`<div class="actions"><span>${i>0?`<a class="btn" href="#${sib[i-1].id}">‹ ${sib[i-1].t}</a>`:''}</span>`
+     +`<span style="display:flex;gap:10px;flex-wrap:wrap">`
+     +`${i>=0&&i<sib.length-1?`<a class="btn" href="#${sib[i+1].id}">${sib[i+1].t} ›</a>`:''}</span></div>`;
+  }else if((node.kids||[]).length&&hasContent(node)){
+    el.innerHTML=(path.length?`<div class="crumb">${crumb}</div>`:'')+`<div class="head"><h2>${node.t}</h2>${pdfBtn(0,'คู่มือ TOD-รวมทุกเรื่อง.pdf')}</div><div class="grid">`+node.kids.map(k=>
+      `<a class="vcard ${hasContent(k)?'':'soon'}" href="#${k.id}"><div class="thumb"><img src="${poster(k)}" alt="" loading="lazy" onerror="this.remove()">${k.video?'<span class="play"></span>':''}</div><b>${k.t}</b><small>${k.desc||(hasContent(k)?'':'กำลังจัดทำ')}</small></a>`).join('')+'</div>';
+  }else{
+    el.innerHTML=(path.length?`<div class="crumb">${crumb}</div>`:'')+`<div class="head"><h2>${node.t}</h2>${pdfBtn(0,'คู่มือ TOD-รวมทุกเรื่อง.pdf')}</div><div class="empty"><b>กำลังจัดทำคู่มือหัวข้อนี้</b>เร็วๆ นี้จะมีวิดีโอและเอกสารให้ดูที่นี่</div>`;
+  }
+}
+
+/* ===== หน้าคู่มือ PDF / สารบัญ (#manual) =====
+   แก้รายการหัวข้อที่ MAN ด้านล่าง: t=ชื่อ, p=หน้าในไฟล์ PDF (เลขหน้าที่พิมพ์ในเล่ม), v=id วิดีโอ (ถ้ามี), d=คำอธิบาย, s=หัวข้อย่อย */
+const MAN=[
+ {t:'การเข้าใช้งานเว็บไซต์',p:1,d:'เข้าสู่เว็บไซต์ GPS Tracking ที่ https://gps3.tod-gps.com/'},
+ {t:'เข้าสู่ระบบ',p:2,d:'กรอกรหัสผู้ใช้และรหัสผ่าน แล้วกดปุ่มเข้าสู่ระบบ (รหัสผ่านควรมีอย่างน้อย 8 ตัวอักษร ประกอบด้วยตัวอักษร ตัวเลข และอักขระพิเศษอย่างน้อย 1 ตัว)'},
+ {t:'หน้าแรก',p:3,v:['home-page','menu-bar','tools'],d:'เมื่อเข้าสู่ระบบจะแสดงหน้าแรกเป็นหน้าแผนที่ ประกอบด้วยแถบเครื่องมือ ส่วนของแผนที่ ข้อมูลยานพาหนะ และส่วนสถานะของยานพาหนะ',s:[
+  {t:'แผนที่',p:4,d:'แสดงผลการติดตามรถ ตำแหน่งปัจจุบัน เส้นทาง และตำแหน่ง CCTV การจราจร'},
+  {t:'แผนที่ดาวเทียม',p:5},{t:'แผนที่จราจร',p:6},
+  {t:'แถบเมนู',p:6,v:'menu-bar'},
+  {t:'คาร์บอน',p:8,d:'บอกค่าคาร์บอนของรถที่ติดเครื่องอยู่'},
+  {t:'รถทั้งหมด',p:9},{t:'แผนที่',p:10},{t:'นิคมอุตสาหกรรม',p:11},
+  {t:'ป้ายกำกับยานพาหนะ',p:12},{t:'ป้ายกำกับเป้าหมาย',p:13},
+  {t:'เครื่องมือ',p:14,v:'tools'},
+  {t:'CCTV',p:23},{t:'เหตุการณ์จราจร',p:24},{t:'สภาพอากาศ',p:25},
+  {t:'ยานพาหนะ',p:31},{t:'การติดตามยานพาหนะ',p:34},{t:'ประวัติเส้นทาง',p:35},
+  {t:'การแจ้งเตือน',p:39}]},
+ {t:'มอนิเตอร์',p:40,v:'monitor'},
+ {t:'รายงานทั่วไป',p:41,v:['daily-trip','area-access','vehicle-status','near-target','license-usage','parking-engine-off','parking-engine-on','hard-accel','hard-brake','hard-turn','no-license-swipe','kpi-driver'],s:[
+  {t:'เที่ยววิ่งรายวัน',p:41,v:'daily-trip'},
+  {t:'การเข้าออกพื้นที่',p:42,v:'area-access'},
+  {t:'สถานะตามช่วงเวลา',p:46,v:'vehicle-status'},
+  {t:'การเข้าใกล้เป้าหมาย',p:47,v:'near-target'},
+  {t:'เมนูรายการเป้าหมาย',p:48},
+  {t:'เพิ่มสถานที่เป้าหมาย',p:49},
+  {t:'การใช้ใบขับขี่',p:50,v:'license-usage'},
+  {t:'จอดรถติดเครื่อง',p:51,v:'parking-engine-on'},
+  {t:'จอดรถดับเครื่อง',p:52,v:'parking-engine-off'},
+  {t:'เร่งเครื่องกะทันหัน',p:53,v:'hard-accel'},
+  {t:'เบรกกะทันหัน',p:54,v:'hard-brake'},
+  {t:'เลี้ยวกะทันหัน',p:55,v:'hard-turn'},
+  {t:'ไม่รูดใบขับขี่',p:56,v:'no-license-swipe'},
+  {t:'KPI คนขับ',p:57,v:'kpi-driver'}]},
+ {t:'กราฟ',p:63,v:'graph',s:[{t:'ระดับความเร็ว',p:63},{t:'ระดับน้ำมัน',p:64},{t:'การใช้งานรถ',p:65}]},
+ {t:'สรุปผู้บริหาร',p:66,v:'exec',s:[{t:'ตารางสรุปประจำวัน',p:66},{t:'กราฟระยะทางรวม',p:67},{t:'กราฟสรุปความเร็ว',p:68},{t:'รายการสรุปแบบมีเงื่อนไข',p:69}]},
+ {t:'บำรุงรักษา',p:70,v:'maint',s:[{t:'การบำรุงรักษา',p:70},{t:'บันทึกการซ่อม',p:77},{t:'บันทึกการเติมน้ำมัน',p:79},{t:'ตั้งค่าแจ้งเตือน',p:81}]},
+ {t:'คาร์บอน',p:83,v:'carbon',s:[{t:'สรุปผล',p:83},{t:'รายงานค่าคาร์บอน',p:84}]},
+ {t:'เมนูทั่วไป',p:85,v:'settings'},
+ {t:'การสร้างกลุ่มแจ้งเตือนทาง Telegram',p:105,v:'settings'},
+ {t:'การสร้างบอททาง Telegram',p:117,v:'settings'},
+ {t:'เมนูช่วยเหลือ',p:122,s:[{t:'แจ้งเตือนชำระค่าบริการ',p:122},{t:'เงื่อนไขการให้บริการ',p:123}]},
+ {t:'แจ้งเตือน',p:124,v:'alert',s:[{t:'แจ้งเตือน GPS',p:124},{t:'แจ้งเตือนกล้อง AI',p:125},{t:'แจ้งเตือนครบกำหนด',p:126}]}
+];
+let manBuilt=false, manHits=[], manCur=-1;
+const mEsc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mHl=(s,q)=>{ if(!q) return mEsc(s); const re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'); return s.split(re).map((p,i)=>i%2?'<mark>'+mEsc(p)+'</mark>':mEsc(p)).join(''); };
+const pdfPage=p=>`${PDF_ALL}#page=${p+2}`;
+function vidInfo(v){ if(Array.isArray(v)) return ''; const r=v&&find(v); if(!r) return ''; const n=r.node; return n.desc||(n.guide&&n.guide.caption)||''; }
+function vidLink(v,n){ return Array.isArray(v)?(v.length>1?`#vids-${n}`:'#'+v[0]):'#'+v; }
+function vidsOf(c){ return c.v?(Array.isArray(c.v)?c.v:[c.v]).filter(x=>find(x)):[]; }
+function renderVids(n){
+  const c=MAN[n-1]; if(!c){ location.hash='#manual'; return; }
+  const ids=vidsOf(c);
+  $('#page').innerHTML=`<div class="crumb">สารบัญ › ${n}. ${mEsc(c.t)}</div><div class="head"><h2>${n}. ${mEsc(c.t)}</h2></div><div class="grid">`+ids.map(id=>{ const k=find(id).node, d=k.desc||(k.guide&&k.guide.caption)||'';
+    return `<a class="vcard" href="#${id}"><div class="thumb"><img src="videos/posters/${id}.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></div><b>${mEsc(k.t)}</b><small>${mEsc(d)}</small></a>`; }).join('')+'</div>';
+}
+function vidBtn(v,cls){ return v&&find(v)?`<a class="btn vid ${cls||''}" href="#${v}">▶ ดูวิดีโอ</a>`:''; }
+const mNorm=t=>String(t).toLowerCase().replace(/ำ/g,'า').replace(/[\s\u0e48-\u0e4c\u0e47\u0e4d\u200b]/g,'');
+const MAN_LAST=126, MAN_W=977, MAN_H=1265;
+const manPg=p=>`manual/pages/p-${String(p+2).padStart(3,'0')}.jpg`;
+function buildManual(){
+  const vids=new Set(); MAN.forEach(c=>vidsOf(c).forEach(x=>vids.add(x)));
+  const navs=[], secs=MAN.map((c,i)=>{
+    const n=i+1, id='m'+n, end=(MAN[i+1]?MAN[i+1].p-1:MAN_LAST), subs=c.s||[];
+    const desc=c.d||vidInfo(c.v);
+    navs.push(`<a href="#manual" data-sec="${id}">${n}. ${mEsc(c.t)}</a>`+(subs.length>1?`<div class="subs">`+subs.map((x,j)=>`<a href="#manual" data-sec="${id}-${j+1}">${n}.${j+1} ${mEsc(x.t)}</a>`).join('')+`</div>`:''));
+    let figs='';
+    for(let p=c.p;p<=end;p++){
+      let si=-1; subs.forEach((x,j)=>{ if(x.p<=p) si=j; });
+      const sub=si>=0?subs[si]:null;
+      const starts=subs.map((x,j)=>x.p===p?j:-1).filter(j=>j>=0);
+      const heads=starts.map(j=>`<h3 id="${id}-${j+1}" class="m-sub" data-o="${mEsc(subs[j].t)}"><span class="sn">${n}.${j+1}</span> ${mEsc(subs[j].t)}</h3>`).join('');
+      const key=mNorm(n+'.'+c.t+' '+(sub?(n+'.'+(si+1)+' '+sub.t):''));
+      figs+=heads+`<figure class="m-pg" data-p="${p}" data-k="${mEsc(key)}" data-ck="${mEsc(mNorm(c.t))}" data-sk="${mEsc(sub?mNorm(sub.t):'')}"><img src="${manPg(p)}" width="${MAN_W}" height="${MAN_H}" loading="lazy" decoding="async" alt="${mEsc(c.t+(sub?' · '+sub.t:'')+' หน้า '+p)}"><figcaption>หน้า ${p}</figcaption></figure>`;
+    }
+    const vb=vidsOf(c).length?`<a class="btn vid" href="${vidLink(vidsOf(c),n)}">▶ ดูวิดีโอ${vidsOf(c).length>1?' ('+vidsOf(c).length+' เรื่อง)':''}</a>`:'';
+    return `<section class="m-chap" id="${id}"><h2><span class="n">${n}</span><span class="ct" data-o="${mEsc(c.t)}">${mEsc(c.t)}</span>${vb}<span class="pg">หน้า ${c.p}${end>c.p?'–'+end:''}</span></h2>`
+      +(desc?`<p class="m-d">${mEsc(desc)}</p>`:'')+figs+`</section>`; });
+  $('#manual').innerHTML=`<div class="m-layout"><aside class="m-side">
+    <a class="m-brand" href="#manual">TOD <span>GPS</span></a>
+    <p class="m-label">คู่มือการใช้งาน · สารบัญ</p>
+    <div class="m-search" role="search"><label for="mQ">ค้นหาในคู่มือ</label><div class="in"><input id="mQ" type="search" placeholder="เช่น เบรก, ใบขับขี่" autocomplete="off"><button id="mClear" type="button" aria-label="ล้างคำค้นหา">×</button></div>
+      <p id="mStatus" role="status" aria-live="polite">${MAN.length} หัวข้อ · ${MAN_LAST} หน้า · ค้นหาได้ทั้งเนื้อหา</p>
+      <div class="m-acts" id="mActs" hidden><button type="button" id="mPrev">↑ ก่อนหน้า</button><button type="button" id="mNext">ถัดไป ↓</button></div></div>
+    <details class="m-toc" open><summary>สารบัญ <span>${MAN.length} หัวข้อ</span></summary><nav>${navs.join('')}</nav></details>
+    <div class="m-foot"><button id="mPrint" type="button">พิมพ์คู่มือ / บันทึก PDF</button><a href="${PDF_ALL}" download="คู่มือ TOD-รวมทุกเรื่อง.pdf">⬇ ดาวน์โหลด PDF ทั้งเล่ม</a><button id="mUp" type="button">กลับด้านบน ↑</button></div>
+  </aside>
+  <div class="m-main"><div class="m-top"><b>คู่มือ TOD GPS Tracking</b></div>
+   <div class="m-wrap"><header class="m-cover" id="mTop"><p class="m-eyebrow">คู่มือการใช้งาน</p><h1>TOD<br><span>GPS TRACKING</span></h1><p class="m-lead">คู่มือการใช้งานโปรแกรม TOD GPS Tracking</p>
+     <p>เลือกหัวข้อจากสารบัญด้านซ้าย หรือเลื่อนอ่านต่อเนื่อง กดปุ่ม ▶ ดูวิดีโอ ที่หัวข้อใหญ่เพื่อดูวิดีโอแนะนำ</p>
+     <div class="m-meta"><span>${MAN.length} หัวข้อ</span><span>${MAN_LAST} หน้า</span><span>${vids.size} วิดีโอ</span></div></header>
+     <p id="mNo">ไม่พบข้อมูลที่ตรงกับคำค้นหา ลองใช้คำอื่น หรือล้างคำค้นหาเพื่อแสดงคู่มือทั้งหมด</p>
+     ${secs.join('')}
+     <p class="m-doc">TOD GPS Tracking · คู่มือการใช้งาน</p></div></div></div>`;
+  $('#mUp').onclick=()=>{ $('#manual .m-side').scrollTo({top:0}); window.scrollTo({top:0,behavior:'smooth'}); };
+  $('#mPrint').onclick=()=>print();
+  $('#manual').addEventListener('click',e=>{
+    const a=e.target.closest('a[data-sec]'); if(!a) return;
+    e.preventDefault(); const s=document.getElementById(a.dataset.sec); s&&s.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  $('#mQ').addEventListener('input',manSearch);
+  $('#mQ').addEventListener('keydown',e=>{ if(e.key==='Escape'){ e.target.value=''; manSearch(); } if(e.key==='Enter'){ manStep(e.shiftKey?-1:1); } });
+  $('#mClear').onclick=()=>{ $('#mQ').value=''; manSearch(); $('#mQ').focus(); };
+  $('#mPrev').onclick=()=>manStep(-1); $('#mNext').onclick=()=>manStep(1);
+  if('IntersectionObserver' in window){
+    const links=[...document.querySelectorAll('.m-toc nav a')];
+    const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ const id=en.target.id, ch=id.split('-')[0];
+      links.forEach(l=>{ const d=l.dataset.sec; l.classList.toggle('on',d===ch); l.classList.toggle('on2',d===id&&id.includes('-')); }); } }),{rootMargin:'-15% 0px -75% 0px'});
+    document.querySelectorAll('.m-chap,.m-sub').forEach(s=>io.observe(s));
+  }
+  manBuilt=true;
+}
+function manSearch(){
+  const raw=$('#mQ').value.trim(), q=mNorm(raw);
+  $('#mClear').style.display=raw?'block':'none';
+  manHits=[]; manCur=-1; document.querySelectorAll('#manual .cur').forEach(e=>e.classList.remove('cur'));
+  const T=window.MAN_TEXT||{};
+  document.querySelectorAll('#manual .m-chap').forEach(sec=>{
+    let any=false;
+    sec.querySelectorAll('.m-pg').forEach(f=>{
+      const p=f.dataset.p, hit=!q||(T[p]||'').includes(q)||f.dataset.k.includes(q);
+      f.hidden=!hit; if(hit){ any=true; if(q) manHits.push(f); }
+    });
+    sec.querySelectorAll('.m-sub').forEach(h=>{ const nx=h.nextElementSibling; h.hidden=!!q&&!(nx&&!nx.hidden&&nx.classList.contains('m-pg')); });
+    sec.hidden=!any;
+    const nav=document.querySelector(`.m-toc nav a[data-sec="${sec.id}"]`); if(nav){ nav.hidden=!any; }
+  });
+  const shown=[...document.querySelectorAll('#manual .m-chap')].filter(s=>!s.hidden).length;
+  $('#mNo').style.display=q&&!shown?'block':'none';
+  $('#mActs').hidden=!(q&&manHits.length);
+  $('#mStatus').textContent=q?(manHits.length?`พบ ${manHits.length} หน้า`:'ไม่พบรายการ'):`${MAN.length} หัวข้อ · ${MAN_LAST} หน้า · ค้นหาได้ทั้งเนื้อหา`;
+  if(q&&manHits.length) manStep(1);
+}
+function manStep(d){
+  if(!manHits.length) return;
+  manCur=(manCur+d+manHits.length)%manHits.length;
+  document.querySelectorAll('#manual .cur').forEach(e=>e.classList.remove('cur'));
+  const el=manHits[manCur]; el.classList.add('cur'); el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function showManual(){ if(!manBuilt) buildManual(); document.body.classList.add('in-manual'); window.scrollTo(0,0); }
+
+function route(){
+  const h0=location.hash.slice(1);
+  const mv=/^vids-(\d+)$/.exec(h0);
+  if(mv){ document.body.classList.remove('in-manual'); renderVids(+mv[1]); window.scrollTo(0,0); return; }
+  if(!h0||h0==='manual'||!find(h0)){ showManual(); return; }
+  document.body.classList.remove('in-manual');
+  cur=find(h0);
+  renderPage();
+  window.scrollTo(0,0);
+}
+$('#page').addEventListener('click',e=>{
+  if(e.target.closest('[data-soon]')){ e.preventDefault(); const t=$('#toast'); t.textContent='ไฟล์ PDF ของเมนูนี้กำลังจัดทำ'; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+});
+addEventListener('hashchange',route); route();
+</script>
+</body>
+</html>
